@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mood Tracker — Mobile</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-left">
+        <div class="logo-bubble">😊</div>
+        <div class="brand-text">
+          <div class="hello">Hello, <span id="userName">You</span>!</div>
+          <div class="prompt">How are you feeling today?</div>
+        </div>
+      </div>
+      <button id="openSettings" class="icon-btn" aria-label="Open settings">
+        <img id="avatarImg" src="images/default-avatar.png" alt="avatar">
+      </button>
+    </header>
+
+    <main class="stack">
+      <!-- Big mood card -->
+      <section class="card mood-card">
+        <div class="mood-top">
+          <div class="mood-title">I'm feeling</div>
+          <div id="moodLabelBig" class="mood-label">—</div>
+        </div>
+        <div class="mood-emoji" id="moodEmojiBig">🙂</div>
+        <blockquote id="quote" class="quote">"Keep going, small steps matter."</blockquote>
+      </section>
+
+      <!-- Sleep + Reflection cards row -->
+      <div class="row two-up">
+        <section class="card mini-card">
+          <div class="mini-title">Sleep</div>
+          <div id="sleepToday" class="mini-value">— hrs</div>
+        </section>
+
+        <section class="card mini-card">
+          <div class="mini-title">Reflection</div>
+          <div id="reflectionToday" class="mini-value">No reflection</div>
+        </section>
+      </div>
+
+      <!-- Log form (collapsed mobile-friendly) -->
+      <section class="card log-card">
+        <form id="logForm">
+          <div class="form-row small">
+            <input id="dateInput" type="date" required>
+          </div>
+
+          <div class="mood-options" role="radiogroup" aria-label="Mood options">
+            <button type="button" class="mood-btn" data-value="5" data-label="Very happy">😁</button>
+            <button type="button" class="mood-btn" data-value="4" data-label="Happy">🙂</button>
+            <button type="button" class="mood-btn" data-value="3" data-label="Neutral">😐</button>
+            <button type="button" class="mood-btn" data-value="2" data-label="Sad">😕</button>
+            <button type="button" class="mood-btn" data-value="1" data-label="Very sad">😫</button>
+          </div>
+
+          <div class="form-row">
+            <input id="feelingsInput" placeholder="Feelings (comma separated)" />
+          </div>
+
+          <div class="form-row">
+            <textarea id="reflectionInput" rows="2" placeholder="Reflection of the day"></textarea>
+          </div>
+
+          <div class="form-row small">
+            <input id="sleepInput" type="number" min="0" max="24" step="0.25" placeholder="Sleep (hrs)" />
+            <button id="saveBtn" class="btn primary" type="submit">Save</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Averages cards -->
+      <div class="row two-up">
+        <section class="card avg-card">
+          <div class="avg-title">Average Mood (last 5)</div>
+          <div class="avg-value" id="avgMoodLast">—</div>
+          <div class="avg-note" id="avgMoodCompare">—</div>
+        </section>
+
+        <section class="card avg-card avg-sleep">
+          <div class="avg-title">Average Sleep (last 5)</div>
+          <div class="avg-value" id="avgSleepLast">— hrs</div>
+          <div class="avg-note" id="avgSleepCompare">—</div>
+        </section>
+      </div>
+
+      <!-- Chart -->
+      <section class="card chart-card">
+        <div class="chart-header">
+          <h3>Mood & Sleep trends</h3>
+          <div class="chart-legend"><span class="dot mood"></span>Mood <span class="dot sleep"></span>Sleep</div>
+        </div>
+        <div class="chart-wrap" tabindex="0" aria-label="Mood and sleep trends chart">
+          <canvas id="trendCanvas" width="900" height="380"></canvas>
+        </div>
+        <div id="selectedDay" class="entry small">Tap a bar to view day details</div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Tip: one log per day. Tap a bar to inspect that day's details.</small>
+    </footer>
+  </div>
+
+  <!-- Settings modal (SPA) -->
+  <div id="settingsModal" class="modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <h2 id="settingsTitle">Settings</h2>
+      <div class="form-row">
+        <label for="nameInput">Name</label>
+        <input id="nameInput" placeholder="Your name">
+      </div>
+
+      <div class="form-row">
+        <label>Avatar</label>
+        <div class="avatar-row">
+          <img id="settingsAvatarPreview" class="avatar-preview" src="images/default-avatar.jpg" alt="avatar preview">
+          <input id="avatarInput" type="file" accept="image/*">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button id="saveSettings" class="btn primary">Save</button>
+        <button id="closeSettings" class="btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modules -->
+  <script type="module" src="js/storage.js"></script>
+  <script type="module" src="js/chart.js"></script>
+  <script type="module" src="js/settings.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
